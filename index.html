@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Premium SEO Tags -->
+  <title>ZenFlow — Premium Productivity & Focus Dashboard</title>
+  <meta name="description" content="ZenFlow is a premium, glassmorphic focus dashboard featuring a responsive Pomodoro timer, GitHub-style habit matrix tracker, and smart categorizable tasks to flow through your day.">
+  <meta name="keywords" content="productivity, pomodoro timer, task manager, habit tracker, contribution graph, dashboard, glassmorphism, responsive web app">
+  <meta name="author" content="ZenFlow Team">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Background Blobs for Visual Aesthetics -->
+  <div class="bg-blob blob-1" id="blob-primary"></div>
+  <div class="bg-blob blob-2" id="blob-accent"></div>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" aria-label="Sidebar Navigation">
+      <div class="sidebar-header-box">
+        <div class="logo-container">
+          <div class="logo-icon" aria-hidden="true">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
+            </svg>
+          </div>
+          <span class="logo-text">ZenFlow<span class="logo-dot">.</span></span>
+        </div>
+        
+        <nav aria-label="Main Navigation">
+          <ul class="nav-links">
+            <li>
+              <a href="#" class="nav-link active" id="nav-dashboard">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/>
+                </svg>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="#focus" class="nav-link" id="nav-focus">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span>Focus Timer</span>
+              </a>
+            </li>
+            <li>
+              <a href="#tasks" class="nav-link" id="nav-tasks">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-.621-.504-1.125-1.125-1.125H9.75M8.25 21h8.25c.621 0 1.125-.504 1.125-1.125V11.25c0-.621-.504-1.125-1.125-1.125H8.25M3 16.5V21h4.5M3 7.5v-3a1.5 1.5 0 011.5-1.5h3m10.5 0h3a1.5 1.5 0 011.5 1.5v3M3 16.5h3m15 0h-3"/>
+                </svg>
+                <span>Task Manager</span>
+              </a>
+            </li>
+            <li>
+              <a href="#habits" class="nav-link" id="nav-habits">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/>
+                </svg>
+                <span>Habit Board</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme Mode">
+          <svg class="sun-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m0 13.5V21m8.966-8.966h-2.25m-13.5 0h-2.25m17.364-6.364l-1.591 1.591M6.343 17.657l-1.591 1.591m12.728 0l-1.591-1.591M6.343 6.343L4.752 4.752M12 7.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9z"/>
+          </svg>
+          <span id="theme-toggle-text">Light Mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Header -->
+      <header class="dashboard-header">
+        <div class="header-greeting">
+          <h1 class="gradient-text" id="dashboard-title">Flow Center</h1>
+          <p id="welcome-message">Unlocking peak focus, one task at a time.</p>
+        </div>
+        <div class="header-meta">
+          <div class="live-date" id="live-date-display">Sunday, May 24</div>
+        </div>
+      </header>
+
+      <!-- Stats Grid Summary Banner -->
+      <section class="stats-grid" aria-label="Productivity Summary Statistics">
+        <div class="glass-card stat-card" id="stat-focus-card">
+          <div class="stat-icon focus" aria-hidden="true">⏱️</div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-focus-time">0m</span>
+            <span class="stat-label">Focus Time</span>
+          </div>
+        </div>
+
+        <div class="glass-card stat-card" id="stat-tasks-card">
+          <div class="stat-icon tasks" aria-hidden="true">✓</div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-tasks-count">0</span>
+            <span class="stat-label">Completed</span>
+          </div>
+        </div>
+
+        <div class="glass-card stat-card" id="stat-habits-card">
+          <div class="stat-icon habits" aria-hidden="true">📊</div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-habits-streak">0%</span>
+            <span class="stat-label">Habits Score</span>
+          </div>
+        </div>
+
+        <div class="glass-card stat-card" id="stat-streak-card">
+          <div class="stat-icon streak" aria-hidden="true">🔥</div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-daily-streak">0d</span>
+            <span class="stat-label">Daily Streak</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Columns Grid -->
+      <div class="dashboard-grid">
+        
+        <!-- Column Left: Pomodoro Timer and Analytics -->
+        <div class="grid-column">
+          
+          <!-- Pomodoro Focus Timer Card -->
+          <section class="glass-card timer-section" id="focus" aria-labelledby="focus-header">
+            <h2 id="focus-header" class="visual-hidden" style="display:none;">Pomodoro Timer</h2>
+            
+            <div class="timer-modes" role="tablist">
+              <button class="timer-mode-btn active" id="btn-mode-pomodoro" role="tab" aria-selected="true">Pomodoro</button>
+              <button class="timer-mode-btn" id="btn-mode-short" role="tab" aria-selected="false">Short Break</button>
+              <button class="timer-mode-btn" id="btn-mode-long" role="tab" aria-selected="false">Long Break</button>
+            </div>
+
+            <div class="timer-display-container">
+              <!-- SVG Radial Progress Ring -->
+              <svg class="timer-svg" viewBox="0 0 200 200">
+                <defs>
+                  <linearGradient id="timerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="hsl(263, 90%, 64%)" />
+                    <stop offset="100%" stop-color="hsl(190, 95%, 48%)" />
+                  </linearGradient>
+                </defs>
+                <!-- Background track -->
+                <circle class="timer-ring-bg" cx="100" cy="100" r="90" fill="none" stroke-width="8"></circle>
+                <!-- Animated Progress ring -->
+                <circle class="timer-ring-progress" id="timer-progress-ring" cx="100" cy="100" r="90" fill="none" stroke-width="8" stroke-dasharray="565.48" stroke-dashoffset="0"></circle>
+              </svg>
+              
+              <div class="timer-text-container">
+                <span class="timer-time" id="timer-countdown">25:00</span>
+                <span class="timer-status-text" id="timer-status">Get Ready</span>
+              </div>
+            </div>
+
+            <div class="timer-actions">
+              <!-- Sound chime config -->
+              <button class="sound-toggle-btn" id="btn-sound-toggle" aria-label="Toggle Alert Sound" title="Sound alerts enabled">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" id="sound-icon-svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/>
+                </svg>
+              </button>
+
+              <button class="timer-btn" id="btn-timer-action">
+                <span id="timer-btn-text">Start Focus</span>
+              </button>
+
+              <button class="timer-reset-btn" id="btn-timer-reset" aria-label="Reset Timer">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/>
+                </svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- Sleek Custom Analytics Visualizer Card -->
+          <section class="glass-card" aria-labelledby="analytics-header">
+            <h2 id="analytics-header" class="card-title">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"/>
+              </svg>
+              Performance Insights
+            </h2>
+            <div class="analytics-container">
+              <div class="bar-chart-container">
+                <div class="bar-row">
+                  <span class="bar-label">Focus</span>
+                  <div class="bar-track">
+                    <div class="bar-fill focus" id="bar-focus-fill" style="width: 0%;"></div>
+                  </div>
+                  <span class="bar-value" id="bar-focus-value">0%</span>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-label">Tasks</span>
+                  <div class="bar-track">
+                    <div class="bar-fill completed" id="bar-tasks-fill" style="width: 0%;"></div>
+                  </div>
+                  <span class="bar-value" id="bar-tasks-value">0%</span>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-label">Habits</span>
+                  <div class="bar-track">
+                    <div class="bar-fill habits" id="bar-habits-fill" style="width: 0%;"></div>
+                  </div>
+                  <span class="bar-value" id="bar-habits-value">0%</span>
+                </div>
+              </div>
+              
+              <div class="insights-box">
+                <span class="card-subtitle">AI Focus Insight</span>
+                <div class="insights-list">
+                  <div class="insight-item">
+                    <span class="insight-bullet">✦</span>
+                    <p id="insight-text-1">Set a timer focus interval to begin populating insights graph.</p>
+                  </div>
+                  <div class="insight-item">
+                    <span class="insight-bullet">✦</span>
+                    <p id="insight-text-2">Complete standard 25-minute Pomodoro sessions to hit peak alpha states.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Column Right: Tasks and Habits Matrix -->
+        <div class="grid-column">
+          
+          <!-- Smart Task Manager Card -->
+          <section class="glass-card tasks-widget" id="tasks" aria-labelledby="tasks-header">
+            <div class="card-header">
+              <h2 id="tasks-header" class="card-title">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                </svg>
+                Task Flow
+              </h2>
+              <span class="card-subtitle" id="task-completion-stats">0 of 0 completed</span>
+            </div>
+
+            <!-- Task Category Filters -->
+            <div class="task-filters">
+              <button class="task-filter-btn active" data-filter="all" id="filter-all">All Tasks</button>
+              <button class="task-filter-btn" data-filter="focus" id="filter-focus">Focus</button>
+              <button class="task-filter-btn" data-filter="work" id="filter-work">Work</button>
+              <button class="task-filter-btn" data-filter="personal" id="filter-personal">Personal</button>
+              <button class="task-filter-btn" data-filter="health" id="filter-health">Health</button>
+            </div>
+
+            <!-- Task List Container -->
+            <div class="task-list-container" id="task-list" role="log">
+              <!-- Dynamically populated tasks will appear here -->
+              <div class="task-empty-state" id="tasks-empty-placeholder">
+                <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span>No active tasks in this filter.</span>
+              </div>
+            </div>
+
+            <!-- Form to Add Tasks -->
+            <div class="add-task-container">
+              <form class="add-task-form" id="form-add-task">
+                <div class="task-form-row-top">
+                  <input type="text" class="task-input" id="input-task-name" placeholder="Enter task name..." required autocomplete="off">
+                  <button type="submit" class="task-submit-btn" id="btn-task-submit">Add</button>
+                </div>
+                <div class="task-form-row-bottom">
+                  <span class="category-select-label">Category:</span>
+                  <div class="category-pill-select" role="radiogroup" aria-label="Task Category">
+                    <span class="category-pill focus active" data-cat="focus" role="radio" aria-checked="true">Focus</span>
+                    <span class="category-pill work" data-cat="work" role="radio" aria-checked="false">Work</span>
+                    <span class="category-pill personal" data-cat="personal" role="radio" aria-checked="false">Personal</span>
+                    <span class="category-pill health" data-cat="health" role="radio" aria-checked="false">Health</span>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- GitHub-style Habit Contribution Matrix Card -->
+          <section class="glass-card" id="habits" aria-labelledby="habits-header">
+            <div class="card-header">
+              <h2 id="habits-header" class="card-title">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                </svg>
+                Habits Board
+              </h2>
+              <span class="card-subtitle">Grid completes left-to-right</span>
+            </div>
+
+            <!-- Habits Container -->
+            <div class="habits-container" id="habits-grid-container">
+              <!-- Habit items and their 4-week grids will be generated here -->
+            </div>
+            
+            <div class="add-habit-container">
+              <form class="add-habit-form" id="form-add-habit">
+                <input type="text" class="habit-input" id="input-habit-name" placeholder="Create a new habit tracker (e.g. Read 15m)..." required autocomplete="off">
+                <button type="submit" class="add-habit-btn" id="btn-habit-submit">Track</button>
+              </form>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- App Main Javascript Code -->
+  <script src="app.js"></script>
+</body>
+</html>
